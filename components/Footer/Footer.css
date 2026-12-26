@@ -1,0 +1,46 @@
+.footer-section, .footer-section * { box-sizing: border-box; }
+.footer-section { position: relative; z-index: 2; padding: 90px 0 26px; overflow: hidden; background: #05080a; color: #fff; border-top: 1px solid #1c2c32; }
+.footer-wrap { width: min(1280px, calc(100% - 32px)); margin: 0 auto; }
+
+/* contact block on top */
+.footer-contact { position: relative; isolation: isolate; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding: 54px; overflow: hidden; border: 1px solid #1c2c32; border-radius: 1px; background: #090f12; opacity: 0; translate: 0 50px; transition: opacity 0.7s, translate 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.footer-contact.is-shown { opacity: 1; translate: 0; }
+.footer-contact::before { content: ""; position: absolute; z-index: -1; left: var(--glow-x, 80%); top: var(--glow-y, 0%); width: 520px; height: 520px; translate: -50% -50%; background: radial-gradient(closest-side, rgba(0, 229, 255, 0.2), transparent); pointer-events: none; }
+.footer-contact-label { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.footer-contact-label::before { content: ""; width: 34px; height: 3px; background: #ff2a3d; }
+.footer-contact-title { margin: 0 0 16px; font-family: var(--head, inherit); font-size: clamp(30px, 4.6vw, 60px); line-height: 1.08; letter-spacing: -0.035em; }
+.footer-contact-title b { color: #00e5ff; }
+.footer-contact-text { max-width: 540px; margin: 0; line-height: 1.65; color: #8ca0a7; }
+.footer-contact .mag { flex-shrink: 0; }
+
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 36px; padding: 70px 0 40px; }
+.footer-about, .footer-column { opacity: 0; translate: 0 30px; transition: opacity 0.6s, translate 0.7s; }
+.footer-about.is-shown, .footer-column.is-shown { opacity: 1; translate: 0; }
+.footer-logo { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+.footer-logo img { width: 48px; height: 48px; border-radius: 1px; background: #fff; object-fit: cover; }
+.footer-logo span { display: grid; line-height: 1.1; }
+.footer-logo b { font-family: var(--head, inherit); font-size: 19px; }
+.footer-logo small { font-size: 9px; font-weight: 700; letter-spacing: 0.34em; text-transform: uppercase; color: #ff2a3d; }
+.footer-about p { max-width: 340px; margin: 20px 0; font-size: 14px; line-height: 1.7; color: #8ca0a7; }
+.footer-about address { display: grid; gap: 8px; max-width: 320px; font-size: 14px; font-style: normal; line-height: 1.6; color: #c3d0d5; }
+.footer-about address a { width: fit-content; color: #00e5ff; text-decoration: none; }
+.footer-column h3 { margin: 0 0 20px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #00e5ff; }
+.footer-column ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+
+/* 3D flip animation on links */
+.footer-link { display: block; width: fit-content; font-size: 14px; line-height: 22px; color: #a4b3b9; text-decoration: none; perspective: 600px; }
+.footer-link span { position: relative; display: block; transform-origin: 50% 0; transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1); }
+.footer-link span::after { content: attr(data-text); position: absolute; left: 0; top: 100%; white-space: nowrap; font-weight: 700; color: #00e5ff; transform-origin: 50% 0; transform: rotateX(-90deg); }
+.footer-link:hover span, .footer-link:focus-visible span { transform: rotateX(90deg) translateY(-22px); }
+
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding-top: 24px; border-top: 1px solid #1c2c32; font-size: 12px; color: #6f858d; }
+.footer-bottom p { margin: 0; }
+.footer-bottom button { padding: 10px 16px; border: 1px solid #2b454e; border-radius: 1px; background: transparent; color: #fff; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: background 0.3s, color 0.3s; }
+.footer-bottom button:hover { background: #00e5ff; color: #05080a; }
+
+@media (max-width: 900px) {
+  .footer-section { padding-top: 60px; }
+  .footer-contact { flex-direction: column; align-items: flex-start; padding: 26px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; padding-top: 46px; }
+  .footer-about { grid-column: 1 / -1; }
+}
