@@ -1,0 +1,54 @@
+.sciflim, .sciflim * { box-sizing: border-box; }
+.sciflim { position: relative; scroll-margin-top: 90px; padding: 110px 0; overflow: hidden; background: #fff; color: #05080a; }
+.sciflim-container { width: min(1240px, calc(100% - 32px)); margin: 0 auto; }
+
+.sciflim-intro { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 50px; }
+.sciflim-copy, .sciflim-graph { opacity: 0; translate: 0 40px; transition: opacity 0.7s, translate 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.sciflim.is-shown .sciflim-copy, .sciflim.is-shown .sciflim-graph { opacity: 1; translate: 0; }
+.sciflim-graph { padding: 20px; border-radius: 1px; background: #05080a; color: #fff; }
+.sciflim-label { margin: 0 0 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #ff2a3d; }
+.sciflim-title { margin: 0; font-family: var(--head, inherit); font-size: clamp(34px, 4.6vw, 62px); line-height: 1.08; letter-spacing: -0.035em; }
+.sciflim-title b { color: #008fa3; }
+.sciflim-text { max-width: 440px; margin: 22px 0 0; line-height: 1.7; color: #526167; }
+
+/* decay graph */
+.sciflim-graph svg { display: block; width: 100%; height: auto; fill: none; }
+.sciflim-grid { stroke: #1c2c32; stroke-width: 1; }
+.sciflim-curve { stroke: #00e5ff; stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2s 0.4s ease; }
+.sciflim-curve.is-second { stroke: #ff2a3d; transition-delay: 0.8s; }
+.sciflim.is-shown .sciflim-curve { stroke-dashoffset: 0; }
+.sciflim-legend { display: flex; flex-wrap: wrap; gap: 20px; margin: 12px 0 0; font-size: 12px; font-weight: 700; }
+.sciflim-legend span::before { content: ""; display: inline-block; width: 16px; height: 3px; margin-right: 8px; vertical-align: middle; background: #00e5ff; }
+.sciflim-legend span + span::before { background: #ff2a3d; }
+.sciflim-legend small { margin-left: auto; color: #6f858d; }
+
+/* product picker */
+.sciflim-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 60px 0 6px; }
+.sciflim-picker button { padding: 18px 14px; border: 1px solid #dbe5e8; border-radius: 1px; background: #fff; color: #05080a; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+.sciflim-picker button:hover { border-color: #05080a; }
+.sciflim-picker button.is-active { border-color: #05080a; background: #05080a; color: #00e5ff; }
+
+.sciflim-product { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #dbe5e8; border-radius: 1px; }
+.sciflim-image { height: 420px; padding: 34px; background: #f4f8f9; }
+.sciflim-image img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; animation: sciflim-zoom 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.sciflim-detail { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 40px; animation: sciflim-slide 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.sciflim-detail h3 { margin: 0 0 12px; font-family: var(--head, inherit); font-size: clamp(24px, 2.6vw, 34px); line-height: 1.2; }
+.sciflim-detail p { margin: 0 0 22px; line-height: 1.65; color: #526167; }
+.sciflim-detail dl { width: 100%; margin: 0 0 28px; border-top: 1px solid #dbe5e8; }
+.sciflim-detail dl div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #dbe5e8; font-size: 14px; }
+.sciflim-detail dt { color: #6f858d; }
+.sciflim-detail dd { margin: 0; font-weight: 700; }
+.sciflim .mag-solid { background: #05080a; color: #fff; }
+.sciflim .mag-solid:hover { color: #05080a; }
+
+@keyframes sciflim-zoom { from { opacity: 0; scale: 1.15; } to { opacity: 1; scale: 1; } }
+@keyframes sciflim-slide { from { opacity: 0; translate: 30px 0; } to { opacity: 1; translate: 0; } }
+
+@media (max-width: 900px) {
+  .sciflim { padding: 70px 0; }
+  .sciflim-intro, .sciflim-product { grid-template-columns: 1fr; gap: 30px; }
+  .sciflim-product { gap: 0; }
+  .sciflim-picker { grid-template-columns: 1fr 1fr; margin-top: 40px; }
+  .sciflim-image { height: 260px; }
+  .sciflim-detail { padding: 24px 18px; }
+}

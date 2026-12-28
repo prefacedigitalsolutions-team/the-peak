@@ -1,0 +1,36 @@
+.consulttrain, .consulttrain * { box-sizing: border-box; }
+.consulttrain { padding: 90px 0; background: #fff; color: #05080a; scroll-margin-top: 80px; }
+.consulttrain-container { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+
+.consulttrain-head { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: end; margin-bottom: 44px; }
+.consulttrain-label { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #007c8c; }
+.consulttrain-label::before { content: ""; width: 24px; height: 2px; background: #ff2a3d; }
+.consulttrain-title { margin: 0; font-family: var(--head, inherit); font-size: clamp(26px, 3vw, 38px); line-height: 1.22; letter-spacing: -0.02em; }
+.consulttrain-text { margin: 0; font-size: 15px; line-height: 1.8; color: #52646b; }
+
+.consulttrain .consulttrain-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.consulttrain-cards li { position: relative; display: flex; flex-direction: column; padding: 32px 28px; overflow: hidden; border: 1px solid #e1e8ea; border-radius: 1px; isolation: isolate; opacity: 0; translate: 0 36px; transition: opacity 0.7s, translate 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.consulttrain.is-shown .consulttrain-cards li { opacity: 1; translate: 0; }
+.consulttrain-cards li::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #05080a; transform: scaleY(0); transform-origin: bottom; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.consulttrain-cards li:hover::before { transform: scaleY(1); }
+.consulttrain-cards em { font-style: normal; font-size: 13px; font-weight: 700; color: #007c8c; transition: color 0.4s; }
+.consulttrain-cards h3 { margin: 36px 0 12px; font-family: var(--head, inherit); font-size: 22px; transition: color 0.4s; }
+.consulttrain-cards p { flex: 1; margin: 0 0 24px; font-size: 14px; line-height: 1.75; color: #52646b; transition: color 0.4s; }
+.consulttrain-cards dl { margin: 0 0 24px; padding-top: 18px; border-top: 1px solid #e1e8ea; transition: border-color 0.4s; }
+.consulttrain-cards dt { margin-bottom: 4px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #7b8b91; }
+.consulttrain-cards dd { margin: 0; font-size: 14px; font-weight: 600; transition: color 0.4s; }
+.consulttrain-cards a { align-self: flex-start; padding-bottom: 4px; border-bottom: 1px solid currentColor; font-size: 13px; font-weight: 700; color: #05080a; text-decoration: none; transition: color 0.4s; }
+.consulttrain-cards li:hover h3, .consulttrain-cards li:hover dd { color: #fff; }
+.consulttrain-cards li:hover p { color: #b8c8ce; }
+.consulttrain-cards li:hover em, .consulttrain-cards li:hover a { color: #00e5ff; }
+.consulttrain-cards li:hover dl { border-color: #1c2c32; }
+
+.consulttrain .consulttrain-outcomes { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 36px 0 0; padding: 22px 26px; list-style: none; background: #f2f6f7; }
+.consulttrain-outcomes li { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+.consulttrain-outcomes li::before { content: ""; width: 7px; height: 7px; background: #ff2a3d; }
+
+@media (max-width: 900px) {
+  .consulttrain { padding: 64px 0; }
+  .consulttrain-head { grid-template-columns: 1fr; gap: 14px; margin-bottom: 30px; }
+  .consulttrain .consulttrain-cards { grid-template-columns: 1fr; }
+}

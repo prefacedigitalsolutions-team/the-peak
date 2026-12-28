@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import MagButton from "../ui/MagButton";
 import "./navbar.css";
@@ -18,9 +19,17 @@ const links = [
 const quickLabels = ["Scientific", "Catalogue", "iLAB Services", "Industrial", "About"];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const [small, setSmall] = useState(false);
+
+  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
+  const toggle = () => {
+    if (!open) setActive(Math.max(links.findIndex((l) => isCurrent(l.href)), 0));
+    setOpen(!open);
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -28,7 +37,9 @@ export default function Navbar() {
       setSmall(window.scrollY > 40);
       document.documentElement.style.setProperty("--read", String(max > 0 ? window.scrollY / max : 0));
     };
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("keydown", onKey);
@@ -56,7 +67,7 @@ export default function Navbar() {
             {links
               .filter((l) => quickLabels.includes(l.label))
               .map((l) => (
-                <Link key={l.label} href={l.href} data-t={l.label}>
+                <Link key={l.label} href={l.href} data-t={l.label} aria-current={isCurrent(l.href) ? "page" : undefined}>
                   <span>{l.label}</span>
                 </Link>
               ))}
@@ -64,7 +75,7 @@ export default function Navbar() {
 
           <div className="nx-right">
             <MagButton href="/contact" label="Get a quote" className="nx-cta" />
-            <button className="nx-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Menu">
+            <button className="nx-toggle" onClick={toggle} aria-expanded={open} aria-label="Menu">
               <span className="nx-ring" />
               <i /><i />
             </button>
@@ -79,6 +90,7 @@ export default function Navbar() {
                   <Link
                     href={l.href}
                     className={active === i ? "is-active" : ""}
+                    aria-current={isCurrent(l.href) ? "page" : undefined}
                     onMouseEnter={() => setActive(i)}
                     onFocus={() => setActive(i)}
                     onClick={() => setOpen(false)}

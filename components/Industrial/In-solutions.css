@@ -1,0 +1,43 @@
+.indsolution, .indsolution * { box-sizing: border-box; }
+.indsolution { padding: 100px 0; background: #f3f7f8; color: #05080a; }
+.indsolution-container { width: min(1240px, calc(100% - 32px)); margin: 0 auto; }
+
+.indsolution-label { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.indsolution-label::before { content: ""; width: 34px; height: 3px; background: #ff2a3d; }
+.indsolution-title { margin: 0 0 44px; font-family: var(--head, inherit); font-size: clamp(32px, 4.6vw, 60px); line-height: 1.1; letter-spacing: -0.035em; }
+.indsolution-title b { color: #008fa3; }
+
+.indsolution-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.indsolution-card { display: flex; flex-direction: column; scroll-margin-top: 100px; overflow: hidden; border: 1px solid #dbe5e8; border-radius: 1px; background: #fff; opacity: 0; translate: 0 60px; transition: opacity 0.7s, translate 0.9s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s, border-color 0.4s; }
+.indsolution-card.is-shown { opacity: 1; translate: 0; }
+.indsolution-card:hover { border-color: #00e5ff; box-shadow: 0 30px 50px -36px rgba(5, 8, 10, 0.5); }
+.indsolution-card:target { border-color: #ff2a3d; }
+
+/* line drawing */
+.indsolution-art { position: relative; height: 260px; background: #090f12; }
+.indsolution-art span { position: absolute; top: 16px; left: 18px; font-size: 12px; font-weight: 700; color: #00e5ff; }
+.indsolution-art svg { width: 100%; height: 100%; padding: 30px; fill: none; stroke: #00e5ff; stroke-width: 2; }
+.indsolution-body { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2s 0.3s ease; }
+.indsolution-card.is-shown .indsolution-body { stroke-dashoffset: 0; }
+.indsolution-flow { stroke: #ff2a3d; stroke-dasharray: 6 6; animation: indsolution-flow 1s linear infinite; }
+.indsolution-fan { transform-origin: 78px 85px; animation: indsolution-spin 3s linear infinite; }
+.indsolution-card:hover .indsolution-fan { animation-duration: 0.8s; }
+
+.indsolution-content { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 30px; }
+.indsolution-content h3 { margin: 0 0 12px; font-family: var(--head, inherit); font-size: 28px; line-height: 1.2; }
+.indsolution-content p { margin: 0 0 18px; line-height: 1.65; color: #526167; }
+.indsolution-content ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
+.indsolution-content li { padding: 7px 12px; border: 1px solid #dbe5e8; border-radius: 1px; font-size: 12px; font-weight: 700; }
+.indsolution-content .mag { margin-top: auto; }
+.indsolution .mag-solid { background: #05080a; color: #fff; }
+.indsolution .mag-solid:hover { color: #05080a; }
+
+@keyframes indsolution-spin { to { rotate: 360deg; } }
+@keyframes indsolution-flow { to { stroke-dashoffset: -12; } }
+
+@media (max-width: 800px) {
+  .indsolution { padding: 60px 0; }
+  .indsolution-grid { grid-template-columns: 1fr; }
+  .indsolution-art { height: 200px; }
+  .indsolution-content { padding: 22px 18px; }
+}

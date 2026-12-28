@@ -398,3 +398,17 @@
     display: none;
   }
 }
+
+
+
+/* current page */
+.nx-quick a[aria-current="page"] { padding-left: 14px; color: #00e5ff; }
+
+.nx-quick a[aria-current="page"]
+::before {
+   content: ""; position: absolute; left: 0; top: 7px;
+    width: 6px; height: 6px; background: #ff2a3d;
+    box-shadow: 0 0 10px #ff2a3d; }
+.nx-inner li a[aria-current="page"]
+ b::after { content: ""; display: inline-block; width: 8px; height: 8px; 
+  margin-left: 12px; vertical-align: middle; background: #ff2a3d; }

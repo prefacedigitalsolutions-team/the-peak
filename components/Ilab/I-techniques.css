@@ -1,0 +1,35 @@
+.ilabtech, .ilabtech * { box-sizing: border-box; }
+.ilabtech { padding: 100px 0; background: #f3f7f8; color: #05080a; }
+.ilabtech-container { width: min(1240px, calc(100% - 32px)); margin: 0 auto; }
+
+.ilabtech-label { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.ilabtech-label::before { content: ""; width: 34px; height: 3px; background: #ff2a3d; }
+.ilabtech-title { margin: 0 0 40px; font-family: var(--head, inherit); font-size: clamp(34px, 4.8vw, 62px); line-height: 1.08; letter-spacing: -0.035em; }
+.ilabtech-title b { color: #008fa3; }
+
+.ilabtech-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 20px; }
+.ilabtech-tabs button { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 18px; border: 1px solid #dbe5e8; border-radius: 1px; background: #fff; color: #05080a; font-family: inherit; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+.ilabtech-tabs button:hover { border-color: #05080a; }
+.ilabtech-tabs button.is-active { border-color: #05080a; background: #05080a; color: #fff; }
+.ilabtech-tabs em { font-style: normal; font-size: 12px; color: #008fa3; }
+.ilabtech-tabs .is-active em { color: #00e5ff; }
+
+.ilabtech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.ilabtech-card { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start; min-height: 320px; padding: 30px; overflow: hidden; border-radius: 1px; background: #090f12; color: #fff; animation: ilabtech-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ilabtech-card::before { content: ""; position: absolute; z-index: -1; left: var(--spot-x, 100%); top: var(--spot-y, 0%); width: 380px; height: 380px; translate: -50% -50%; background: radial-gradient(closest-side, rgba(0, 229, 255, 0.28), transparent); pointer-events: none; }
+.ilabtech-card::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: #00e5ff; transform: scaleX(0); transform-origin: left; transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1); }
+.ilabtech-card:hover::after { transform: scaleX(1); }
+.ilabtech-card h3 { margin: 0 0 14px; font-family: var(--head, inherit); font-size: 40px; line-height: 1.1; color: #00e5ff; }
+.ilabtech-card h4 { margin: 0 0 10px; font-size: 16px; line-height: 1.4; }
+.ilabtech-card p { margin: 0 0 26px; font-size: 14px; line-height: 1.65; color: #8ca0a7; }
+.ilabtech-card .mag { margin-top: auto; }
+
+@keyframes ilabtech-rise { from { opacity: 0; translate: 0 40px; } to { opacity: 1; translate: 0; } }
+
+@media (max-width: 900px) {
+  .ilabtech { padding: 60px 0; }
+  .ilabtech-tabs { grid-template-columns: 1fr 1fr; }
+  .ilabtech-grid { grid-template-columns: 1fr; }
+  .ilabtech-card { min-height: 0; }
+  .ilabtech-card h3 { font-size: 32px; }
+}

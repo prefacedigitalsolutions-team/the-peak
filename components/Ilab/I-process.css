@@ -1,0 +1,31 @@
+.ilabstep, .ilabstep * { box-sizing: border-box; }
+.ilabstep { scroll-margin-top: 90px; padding: 110px 0; background: #05080a; color: #fff; }
+.ilabstep-container { display: grid; grid-template-columns: 1fr 1.1fr; align-items: start; gap: 70px; width: min(1240px, calc(100% - 32px)); margin: 0 auto; }
+
+.ilabstep-header { position: sticky; top: 130px; display: flex; flex-direction: column; align-items: flex-start; }
+.ilabstep-label { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.ilabstep-label::before { content: ""; width: 34px; height: 3px; background: #ff2a3d; }
+.ilabstep-title { margin: 0; font-family: var(--head, inherit); font-size: clamp(32px, 4.4vw, 58px); line-height: 1.1; letter-spacing: -0.035em; }
+.ilabstep-title b { color: #00e5ff; }
+.ilabstep-text { max-width: 380px; margin: 20px 0 30px; line-height: 1.7; color: #8ca0a7; }
+
+.ilabstep-list { position: relative; display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.ilabstep-list::before, .ilabstep-list::after { content: ""; position: absolute; top: 0; bottom: 0; left: 27px; width: 2px; background: #1c2c32; }
+.ilabstep-list::after { background: #00e5ff; transform-origin: top; transform: scaleY(var(--fill, 0)); }
+.ilabstep-list li { position: relative; display: grid; grid-template-columns: 56px 1fr; align-items: start; gap: 24px; }
+.ilabstep-number { position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid #2b454e; border-radius: 1px; background: #05080a; color: #7d929a; font-size: 14px; font-weight: 700; transition: background 0.4s, color 0.4s, border-color 0.4s; }
+.ilabstep-list li.is-on .ilabstep-number { border-color: #00e5ff; background: #00e5ff; color: #05080a; }
+.ilabstep-card { min-height: 170px; padding: 30px; border: 1px solid #1c2c32; border-radius: 1px; background: #090f12; opacity: 0.35; translate: 40px 0; transition: opacity 0.5s, translate 0.7s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s, color 0.4s; }
+.ilabstep-list li.is-on .ilabstep-card { background: #fff; color: #05080a; opacity: 1; translate: 0; }
+.ilabstep-card h3 { margin: 0 0 10px; font-family: var(--head, inherit); font-size: 26px; line-height: 1.25; }
+.ilabstep-card p { margin: 0; line-height: 1.65; opacity: 0.75; }
+
+@media (max-width: 900px) {
+  .ilabstep { padding: 70px 0; }
+  .ilabstep-container { grid-template-columns: 1fr; gap: 40px; }
+  .ilabstep-header { position: static; }
+  .ilabstep-list::before, .ilabstep-list::after { left: 19px; }
+  .ilabstep-list li { grid-template-columns: 40px 1fr; gap: 14px; }
+  .ilabstep-number { width: 40px; height: 40px; font-size: 12px; }
+  .ilabstep-card { min-height: 0; padding: 20px; translate: 16px 0; }
+}

@@ -1,0 +1,44 @@
+.indbanner, .indbanner * { box-sizing: border-box; }
+.indbanner { display: flex; flex-direction: column; min-height: 100svh; padding-top: 96px; background: #05080a; color: #fff; }
+.indbanner-split { flex: 1; display: grid; grid-template-columns: 1fr 1fr; }
+
+.indbanner-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 50px 40px 50px max(16px, calc((100vw - 1240px) / 2)); background: #fff; color: #05080a; }
+.indbanner-label { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.indbanner-label::before { content: ""; width: 34px; height: 3px; background: #ff2a3d; }
+.indbanner-title { margin: 0; font-family: var(--head, inherit); font-size: clamp(32px, 4.2vw, 60px); line-height: 1.1; letter-spacing: -0.035em; }
+.indbanner-title span { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.indbanner-title i { display: block; font-style: normal; animation: indbanner-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.indbanner-title span:nth-child(2) i { animation-delay: 0.12s; }
+.indbanner-title span:nth-child(3) i { animation-delay: 0.24s; }
+.indbanner-title b { color: #008fa3; }
+.indbanner-text { max-width: 440px; margin: 22px 0 30px; line-height: 1.7; color: #526167; }
+.indbanner-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.indbanner .indbanner-copy .mag-solid { background: #05080a; color: #fff; }
+.indbanner .indbanner-copy .mag-line { color: #05080a; box-shadow: inset 0 0 0 1px #b8c8ce; }
+.indbanner .indbanner-copy .mag:hover { color: #05080a; }
+
+.indbanner-viewer { position: relative; min-height: 420px; background: radial-gradient(60% 60% at 50% 50%, #0c2a32, #05080a 80%); }
+.indbanner-canvas { position: absolute; inset: 0; }
+.indbanner-canvas canvas { display: block; }
+.indbanner-note { position: absolute; right: 18px; bottom: 14px; margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #6f858d; }
+
+.indbanner-tiles { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #1c2c32; }
+.indbanner-tile { position: relative; isolation: isolate; padding: 26px 24px; overflow: hidden; border-right: 1px solid #1c2c32; color: #fff; text-decoration: none; transition: color 0.35s; animation: indbanner-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.indbanner-tile::before { content: ""; position: absolute; z-index: -1; inset: 0; background: #00e5ff; transform: scaleY(0); transform-origin: bottom; transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1); }
+.indbanner-tile:hover { color: #05080a; }
+.indbanner-tile:hover::before { transform: scaleY(1); }
+.indbanner-tile em { font-style: normal; font-size: 12px; font-weight: 700; color: #ff2a3d; }
+.indbanner-tile h2 { margin: 12px 0 6px; font-family: var(--head, inherit); font-size: 20px; }
+.indbanner-tile p { margin: 0; font-size: 13px; line-height: 1.6; opacity: 0.7; }
+
+@keyframes indbanner-up { from { translate: 0 110%; } to { translate: 0 0; } }
+@keyframes indbanner-rise { from { opacity: 0; translate: 0 30px; } to { opacity: 1; translate: 0; } }
+
+@media (max-width: 900px) {
+  .indbanner { padding-top: 86px; }
+  .indbanner-split { grid-template-columns: 1fr; }
+  .indbanner-copy { padding: 40px 16px; }
+  .indbanner-viewer { min-height: 340px; }
+  .indbanner-tiles { grid-template-columns: 1fr 1fr; }
+  .indbanner-tile { border-bottom: 1px solid #1c2c32; }
+}
